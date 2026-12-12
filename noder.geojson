@@ -1,5 +1,28 @@
 {
   "type": "FeatureCollection",
   "name": "Felles nett – MeshCore repeatere og romservere",
-  "features": []
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.36602,
+          68.80353
+        ]
+      },
+      "properties": {
+        "id": "n1",
+        "name": "TEST – slettes",
+        "role": "repeater",
+        "mastH": 10,
+        "gain": 3,
+        "power": true,
+        "owner": "",
+        "note": "Test av godkjenningsflyten",
+        "preset": "MC_NARROW",
+        "updated": "2026-12-12"
+      }
+    }
+  ]
 }
