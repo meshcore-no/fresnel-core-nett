@@ -1,0 +1,19 @@
+name: Endre eller fjerne node
+description: Meld fra om en node har flyttet, endret seg eller er tatt ned.
+title: "Endring: "
+labels: ["endring"]
+body:
+  - type: input
+    id: nodeid
+    attributes: { label: Node-ID, description: "Fylles ut automatisk fra Fresnel Core" }
+    validations: { required: true }
+  - type: input
+    id: navn
+    attributes: { label: Navn }
+  - type: dropdown
+    id: handling
+    attributes: { label: Hva skal gjøres?, options: ["Oppdatere opplysninger", "Fjerne – noden er tatt ned"] }
+    validations: { required: true }
+  - type: textarea
+    id: merknad
+    attributes: { label: Hva er endret?, description: "Ny posisjon, høyde, antenne …" }

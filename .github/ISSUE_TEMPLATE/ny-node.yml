@@ -1,0 +1,37 @@
+name: Ny node
+description: Meld inn en MeshCore-repeater eller romserver som står fast. Companions tas ikke med.
+title: "Ny node: "
+labels: ["ny-node"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Takk for at du deler! Noden legges inn i `noder.geojson` når en vedlikeholder har sett over den.
+        Del bare det du er komfortabel med at blir offentlig.
+  - type: input
+    id: navn
+    attributes: { label: Navn, description: "Som noden heter i nettet" }
+    validations: { required: true }
+  - type: dropdown
+    id: rolle
+    attributes: { label: Rolle, options: ["Repeater", "Romserver"] }
+    validations: { required: true }
+  - type: input
+    id: posisjon
+    attributes: { label: Posisjon, description: "Breddegrad, lengdegrad – f.eks. 68.80353, 16.36602" }
+    validations: { required: true }
+  - type: input
+    id: mast
+    attributes: { label: Antennehøyde over bakken (m), value: "10" }
+  - type: input
+    id: antenne
+    attributes: { label: Antennegain (dBi), value: "3" }
+  - type: dropdown
+    id: strom
+    attributes: { label: Fast strøm, options: ["Ja", "Nei"] }
+  - type: input
+    id: ansvarlig
+    attributes: { label: Ansvarlig (valgfritt), description: "Kallesignal eller lag/forening – ikke e-post eller telefon" }
+  - type: textarea
+    id: merknad
+    attributes: { label: Merknad (valgfritt) }
