@@ -20,6 +20,7 @@ fc.features.push({
   properties: {
     id, name,
     role: /rom/i.test(field('Rolle')) ? 'room' : 'repeater',
+    site: /offentlig/i.test(field('Type plass')) ? 'offentlig' : /radioamat/i.test(field('Type plass')) ? 'radioamator' : 'privat',
     mastH: +field('Antennehøyde over bakken') || 10,
     gain: +field('Antennegain') || 3,
     power: !/nei/i.test(field('Fast strøm')),

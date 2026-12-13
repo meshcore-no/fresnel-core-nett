@@ -16,6 +16,13 @@ body:
     id: rolle
     attributes: { label: Rolle, options: ["Repeater", "Romserver"] }
     validations: { required: true }
+  - type: dropdown
+    id: plass
+    attributes:
+      label: Type plass
+      description: "Hvem står bak plassen? Gir historikk og sier noe om hvor varig noden er."
+      options: ["Privat", "Offentlig", "Radioamatør"]
+    validations: { required: true }
   - type: input
     id: posisjon
     attributes: { label: Posisjon, description: "Breddegrad, lengdegrad – f.eks. 68.80353, 16.36602" }

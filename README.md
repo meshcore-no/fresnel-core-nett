@@ -20,7 +20,7 @@ Endringer og nedlagte noder: [Endre eller fjerne node](../../issues/new?template
 
 ## Format
 GeoJSON-punkter med egenskapene `id`, `name`, `role` (`repeater` | `room`), `mastH` (m),
-`gain` (dBi), `power`, `preset`, `owner` (valgfritt), `note`, `updated`.
+`gain` (dBi), `site` (`privat` | `offentlig` | `radioamator`), `power`, `preset`, `owner` (valgfritt), `note`, `updated`.
 
 ## Personvern
 Del bare det du vil skal være offentlig. Ikke legg inn e-post eller telefonnummer –

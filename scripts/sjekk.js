@@ -9,6 +9,7 @@ if (fc.type !== 'FeatureCollection' || !Array.isArray(fc.features)) errs.push('I
   if (!p.id || ids.has(p.id)) errs.push(`#${i}: mangler eller dobbel id`); ids.add(p.id);
   if (!p.name) errs.push(`#${i}: mangler navn`);
   if (!['repeater', 'room'].includes(p.role)) errs.push(`#${i}: rolle må være repeater eller room`);
+  if (p.site != null && !['privat', 'offentlig', 'radioamator'].includes(p.site)) errs.push(`#${i}: type plass må være privat, offentlig eller radioamator`);
   if (/@|\+?\d[\d\s]{7,}/.test(`${p.owner || ''} ${p.note || ''}`)) errs.push(`#${i}: ser ut som e-post eller telefonnummer`);
 });
 if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
