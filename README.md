@@ -1,4 +1,4 @@
-# Fresnel Core – felles nett for MeshCore i Norge
+# Fresnel Core - Drømmen om ett felles nett for MeshCore i Norge
 
 Dette er et norsk fellesskapsprosjekt og ikke et offisielt MeshCore-prosjekt.
 
