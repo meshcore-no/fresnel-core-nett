@@ -11,14 +11,14 @@ Fila leses direkte av [Fresnel Core](https://www.meshcore.no) (laget «Felles ne
 så laget virker også der det ikke er dekning.
 
 ## Slik melder du inn en plass
-- **Fra Fresnel Core:** legg noden inn som kjent sted med rollen *MeshCore-repeater* eller
-  *MeshCore-romserver*, og trykk **«Del i felles nett…»**. Skjemaet åpnes ferdig utfylt i nettleseren.
+- **Fra Fresnel Core:** legg plassen inn som kjent sted (MeshCore, DMR, FM, APRS eller «Strøm og mast»),
+  velg type plass, og trykk **«Del i felles nett…»**. Skjemaet åpnes ferdig utfylt i nettleseren.
 - **Direkte:** [Ny plass eller node](../../issues/new?template=ny-node.yml) (krever en gratis GitHub-konto).
 
 En vedlikeholder ser over innsendingen. Når hen setter etiketten `godkjent`, lages en
-pull request automatisk, og etter fletting er noden med for alle.
+pull request automatisk, og etter fletting er plassen med for alle.
 
-Endringer og nedlagte noder: [Endre eller fjerne plass](../../issues/new?template=endre-node.yml).
+Endringer, ny MeshCore på en plass og nedlagte plasser: [Endre eller fjerne plass](../../issues/new?template=endre-node.yml).
 
 ## Format
 GeoJSON-punkter med egenskapene:
