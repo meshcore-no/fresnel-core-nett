@@ -1,31 +1,49 @@
-name: Ny node
-description: Meld inn en MeshCore-repeater eller romserver som står fast. Companions tas ikke med.
-title: "Ny node: "
+name: Ny plass eller node
+description: Meld inn en fast plass – med MeshCore, annet radioutstyr eller bare strøm og mast. Companions tas ikke med.
+title: "Ny plass: "
 labels: ["ny-node"]
 body:
   - type: markdown
     attributes:
       value: |
-        Takk for at du deler! Noden legges inn i `noder.geojson` når en vedlikeholder har sett over den.
+        Takk for at du deler! Plassen legges inn i `noder.geojson` når en vedlikeholder har sett over den.
+        Det kan være en MeshCore-node, men også en radioamatørplass med DMR, FM eller APRS, eller et sted med strøm og mast der MeshCore kan settes opp.
         Del bare det du er komfortabel med at blir offentlig.
   - type: input
     id: navn
-    attributes: { label: Navn, description: "Som noden heter i nettet" }
-    validations: { required: true }
-  - type: dropdown
-    id: rolle
-    attributes: { label: Rolle, options: ["Repeater", "Romserver"] }
+    attributes: { label: Navn, description: "Navnet på plassen eller noden" }
     validations: { required: true }
   - type: dropdown
     id: plass
     attributes:
       label: Type plass
-      description: "Hvem står bak plassen? Gir historikk og sier noe om hvor varig noden er."
+      description: "Hvem står bak plassen? Gir historikk og sier noe om hvor varig den er."
       options: ["Privat", "Offentlig", "Radioamatør"]
     validations: { required: true }
   - type: input
     id: posisjon
     attributes: { label: Posisjon, description: "Breddegrad, lengdegrad – f.eks. 68.80353, 16.36602" }
+    validations: { required: true }
+  - type: dropdown
+    id: meshcore
+    attributes:
+      label: MeshCore på plassen
+      options: ["Ja – repeater i drift", "Ja – romserver i drift", "Planlagt", "Nei – ikke ennå"]
+    validations: { required: true }
+  - type: checkboxes
+    id: utstyr
+    attributes:
+      label: Annet utstyr på plassen
+      description: "Kryss av for det som står der fra før."
+      options:
+        - label: DMR-repeater
+        - label: Analog repeater (FM)
+        - label: APRS-digipeater
+        - label: Meshtastic
+        - label: Annet radioutstyr
+  - type: dropdown
+    id: strom
+    attributes: { label: Fast strøm, options: ["Ja", "Nei"] }
     validations: { required: true }
   - type: input
     id: mast
@@ -33,12 +51,9 @@ body:
   - type: input
     id: antenne
     attributes: { label: Antennegain (dBi), value: "3" }
-  - type: dropdown
-    id: strom
-    attributes: { label: Fast strøm, options: ["Ja", "Nei"] }
   - type: input
     id: ansvarlig
     attributes: { label: Ansvarlig (valgfritt), description: "Kallesignal eller lag/forening – ikke e-post eller telefon" }
   - type: textarea
     id: merknad
-    attributes: { label: Merknad (valgfritt) }
+    attributes: { label: Merknad (valgfritt), description: "Adkomst, tillatelse, historikk …" }

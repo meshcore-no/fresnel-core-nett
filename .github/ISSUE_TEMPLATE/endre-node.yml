@@ -1,5 +1,5 @@
-name: Endre eller fjerne node
-description: Meld fra om en node har flyttet, endret seg eller er tatt ned.
+name: Endre eller fjerne plass
+description: Meld fra om en plass har fått MeshCore, flyttet, endret seg eller er tatt ned.
 title: "Endring: "
 labels: ["endring"]
 body:
@@ -12,8 +12,8 @@ body:
     attributes: { label: Navn }
   - type: dropdown
     id: handling
-    attributes: { label: Hva skal gjøres?, options: ["Oppdatere opplysninger", "Fjerne – noden er tatt ned"] }
+    attributes: { label: Hva skal gjøres?, options: ["Oppdatere opplysninger", "MeshCore er satt opp her nå", "Fjerne – plassen er tatt ned"] }
     validations: { required: true }
   - type: textarea
     id: merknad
-    attributes: { label: Hva er endret?, description: "Ny posisjon, høyde, antenne …" }
+    attributes: { label: Hva er endret?, description: "Ny posisjon, høyde, antenne, utstyr …" }

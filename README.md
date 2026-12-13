@@ -2,25 +2,37 @@
 
 Dette er et norsk fellesskapsprosjekt og ikke et offisielt MeshCore-prosjekt.
 
-Én felles, åpen fil (`noder.geojson`) med **faste** MeshCore-noder: repeatere og romservere.
+Én felles, åpen fil (`noder.geojson`) med **faste plasser**: MeshCore-repeatere og romservere, men også
+radioamatørplasser (DMR, FM, APRS …) og andre steder med strøm og mast der MeshCore kan settes opp.
+Hver plass merkes som privat, offentlig eller radioamatør, så man vet litt om historikken.
 Companions flytter seg og tas ikke med.
 
 Fila leses direkte av [Fresnel Core](https://www.meshcore.no) (laget «Felles nett»). Appen lagrer siste kopi på enheten,
 så laget virker også der det ikke er dekning.
 
-## Slik melder du inn en node
+## Slik melder du inn en plass
 - **Fra Fresnel Core:** legg noden inn som kjent sted med rollen *MeshCore-repeater* eller
   *MeshCore-romserver*, og trykk **«Del i felles nett…»**. Skjemaet åpnes ferdig utfylt i nettleseren.
-- **Direkte:** [Ny node](../../issues/new?template=ny-node.yml) (krever en gratis GitHub-konto).
+- **Direkte:** [Ny plass eller node](../../issues/new?template=ny-node.yml) (krever en gratis GitHub-konto).
 
 En vedlikeholder ser over innsendingen. Når hen setter etiketten `godkjent`, lages en
 pull request automatisk, og etter fletting er noden med for alle.
 
-Endringer og nedlagte noder: [Endre eller fjerne node](../../issues/new?template=endre-node.yml).
+Endringer og nedlagte noder: [Endre eller fjerne plass](../../issues/new?template=endre-node.yml).
 
 ## Format
-GeoJSON-punkter med egenskapene `id`, `name`, `role` (`repeater` | `room`), `mastH` (m),
-`gain` (dBi), `site` (`privat` | `offentlig` | `radioamator`), `power`, `preset`, `owner` (valgfritt), `note`, `updated`.
+GeoJSON-punkter med egenskapene:
+
+| Felt | Verdi |
+|---|---|
+| `id`, `name` | ID og navn |
+| `site` | `privat` · `offentlig` · `radioamator` |
+| `meshcore` | `drift` · `planlagt` · `nei` |
+| `role` | `repeater` · `room` · `null` (når MeshCore ikke er i drift) |
+| `equipment` | liste med `dmr`, `analog`, `aprs`, `meshtastic`, `annet` |
+| `power` | fast strøm (`true`/`false`) |
+| `mastH`, `gain` | antennehøyde (m) og gain (dBi) |
+| `preset`, `owner`, `note`, `updated` | radiooppsett, ansvarlig (valgfritt), merknad, dato |
 
 ## Personvern
 Del bare det du vil skal være offentlig. Ikke legg inn e-post eller telefonnummer –
