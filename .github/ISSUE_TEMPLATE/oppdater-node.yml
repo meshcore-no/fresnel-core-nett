@@ -1,0 +1,51 @@
+name: Nye opplysninger om en plass
+description: Mast, antenne, strøm, utstyr eller annet er endret.
+title: "Endring: "
+labels: ["endring"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Kommer du fra Fresnel Core, er feltene fylt ut. Se over, og trykk **Create**. Endringen gjelder når en vedlikeholder har godkjent den.
+        **Bare feltene du fyller ut, blir endret.** Alt du sender her, blir offentlig, så ikke skriv e-post eller telefonnummer.
+  - type: input
+    id: nodeid
+    attributes: { label: Node-ID, description: "Fylles ut av Fresnel Core" }
+    validations: { required: true }
+  - type: input
+    id: navn
+    attributes: { label: Navn }
+  - type: input
+    id: handling
+    attributes: { label: Hva skal gjøres?, description: "Nye opplysninger, Flyttet eller MeshCore er satt opp her nå" }
+    validations: { required: true }
+  - type: input
+    id: posisjon
+    attributes: { label: Ny posisjon, description: "Bare når plassen er flyttet. Breddegrad, lengdegrad" }
+  - type: input
+    id: plass
+    attributes: { label: Type plass, description: "Skriv Privat, Offentlig eller Radioamatør" }
+  - type: input
+    id: meshcore
+    attributes: { label: MeshCore på plassen, description: "Ja – repeater i drift, Ja – romserver i drift, Planlagt eller Nei – ikke ennå" }
+  - type: input
+    id: utstyr
+    attributes: { label: Annet utstyr på plassen, description: "DMR-repeater, Analog repeater (FM), APRS-digipeater, Meshtastic, Annet radioutstyr eller Ikke noe annet" }
+  - type: input
+    id: stromtype
+    attributes: { label: Strømkilde, description: "Fast strøm, Batteri og solcelle, Bare batteri eller Vet ikke" }
+  - type: input
+    id: tilgang
+    attributes: { label: Kan plassen brukes til MeshCore?, description: "Klarert med eier eller Må avtales" }
+  - type: input
+    id: mast
+    attributes: { label: Antennehøyde over bakken (m) }
+  - type: input
+    id: antenne
+    attributes: { label: Antennegain (dBi) }
+  - type: input
+    id: ansvarlig
+    attributes: { label: Ansvarlig (valgfritt), description: "Kallesignal eller lag/forening – ikke e-post eller telefon" }
+  - type: textarea
+    id: merknad
+    attributes: { label: Merknad (valgfritt), description: "Skriv gjerne hvorfor, for eksempel ny mast eller nytt utstyr" }

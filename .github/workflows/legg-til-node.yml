@@ -1,5 +1,5 @@
-# Når en vedlikeholder setter etiketten «godkjent» på et «Ny node»-skjema, legges noden inn i
-# noder.geojson med en pull request. Vedlikeholderen fletter PR-en, og fila er oppdatert for alle.
+# Når en vedlikeholder setter etiketten «godkjent» på en ny plass eller en korrigering, oppdateres fila for fylket
+# med en pull request. Vedlikeholderen fletter PR-en, og fila er oppdatert for alle.
 name: Legg til godkjent node
 on:
   issues:
@@ -10,17 +10,18 @@ permissions:
   issues: write
 jobs:
   add:
-    if: github.event.label.name == 'godkjent' && contains(github.event.issue.labels.*.name, 'ny-node')
+    if: github.event.label.name == 'godkjent' && (contains(github.event.issue.labels.*.name, 'ny-node') || contains(github.event.issue.labels.*.name, 'endring'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 20 }
-      - name: Legg noden inn i noder.geojson
+      - name: Oppdater fila for fylket
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
-        run: node scripts/legg-til-node.js
+          SKRIPT: ${{ contains(github.event.issue.labels.*.name, 'endring') && 'endre-node.js' || 'legg-til-node.js' }}
+        run: node "scripts/$SKRIPT"
       # PR-er laget av automatikken starter ikke «Sjekk nodefil» av seg selv, så fila sjekkes her.
       - name: Sjekk nodefila
         run: node scripts/sjekk.js
@@ -28,6 +29,6 @@ jobs:
         uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c # v6.1.0
         with:
           branch: node-${{ github.event.issue.number }}
-          commit-message: "Ny node fra #${{ github.event.issue.number }}"
-          title: "Ny node fra #${{ github.event.issue.number }}"
+          commit-message: "Plass fra #${{ github.event.issue.number }}"
+          title: "Plass fra #${{ github.event.issue.number }}"
           body: "Closes #${{ github.event.issue.number }}"

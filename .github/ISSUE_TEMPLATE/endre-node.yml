@@ -1,19 +1,27 @@
-name: Endre eller fjerne plass
-description: Meld fra om en plass har fått MeshCore, flyttet, endret seg eller er tatt ned.
+name: Flyttet eller tatt ned
+description: Meld fra om en plass er flyttet eller tatt ned.
 title: "Endring: "
 labels: ["endring"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Kommer du fra Fresnel Core, er feltene fylt ut. Se over, og trykk **Create**. Endringen gjelder når en vedlikeholder har godkjent den.
+        **Alt du sender her, blir offentlig**, så ikke skriv e-post eller telefonnummer.
   - type: input
     id: nodeid
-    attributes: { label: Node-ID, description: "Fylles ut automatisk fra Fresnel Core" }
+    attributes: { label: Node-ID, description: "Fylles ut av Fresnel Core" }
     validations: { required: true }
   - type: input
     id: navn
     attributes: { label: Navn }
-  - type: dropdown
+  - type: input
     id: handling
-    attributes: { label: Hva skal gjøres?, options: ["Oppdatere opplysninger", "MeshCore er satt opp her nå", "Fjerne – plassen er tatt ned"] }
+    attributes: { label: Hva skal gjøres?, description: "Flyttet eller Tatt ned" }
     validations: { required: true }
+  - type: input
+    id: posisjon
+    attributes: { label: Ny posisjon, description: "Bare når plassen er flyttet. Breddegrad, lengdegrad" }
   - type: textarea
-    id: merknad
-    attributes: { label: Hva er endret?, description: "Ny posisjon, høyde, antenne, utstyr …" }
+    id: hvorfor
+    attributes: { label: Hvorfor? (valgfritt), description: "Til den som godkjenner. Lagres ikke i lista." }
