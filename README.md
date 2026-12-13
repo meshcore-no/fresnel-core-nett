@@ -2,13 +2,18 @@
 
 Dette er et norsk fellesskapsprosjekt og ikke et offisielt MeshCore-prosjekt.
 
-Én felles, åpen fil (`noder.geojson`) med **faste plasser**: MeshCore-repeatere og romservere, men også
+Felles, åpen liste over **faste plasser** i Norge: MeshCore-repeatere og romservere, men også
 radioamatørplasser (DMR, FM, APRS …) og andre steder med strøm og mast der MeshCore kan settes opp.
-Hver plass merkes som privat, offentlig eller radioamatør, så man vet litt om historikken.
 Companions flytter seg og tas ikke med.
 
-Fila leses direkte av [Fresnel Core](https://www.meshcore.no) (laget «Felles nett»). Appen lagrer siste kopi på enheten,
-så laget virker også der det ikke er dekning.
+**[Se hele lista, sortert på fylke, kommune og sted](OVERSIKT.md)**
+
+## Filene
+| Fil | Innhold |
+|---|---|
+| `fylker/<fylke>.geojson` | Én fil per fylke, sortert på kommune og sted. Disse er kilden. |
+| `OVERSIKT.md` | Lesbar liste. Lages automatisk. |
+| `noder.geojson` | Alle samlet, som [Fresnel Core](https://github.com/meshcore-no/fresnel-core) leser. Lages automatisk. |
 
 ## Slik melder du inn en plass
 - **Fra Fresnel Core:** legg plassen inn som kjent sted (MeshCore, DMR, FM, APRS eller «Strøm og mast»),
@@ -18,7 +23,9 @@ så laget virker også der det ikke er dekning.
 En vedlikeholder ser over innsendingen. Når hen setter etiketten `godkjent`, lages en
 pull request automatisk, og etter fletting er plassen med for alle.
 
-Endringer, ny MeshCore på en plass og nedlagte plasser: [Endre eller fjerne plass](../../issues/new?template=endre-node.yml).
+## Flyttet, tatt ned eller endret?
+Trykk på plassen i Fresnel Core (fra versjon 1.0.1) og velg **Flyttet**, **Tatt ned** eller **Endre**, eller bruk skjemaene [flyttet eller tatt ned](../../issues/new?template=endre-node.yml) og [nye opplysninger](../../issues/new?template=oppdater-node.yml).
+Korrigeringen gjelder når en vedlikeholder har godkjent den. Tidligere versjoner ligger i historikken, så alt kan angres.
 
 ## Format
 GeoJSON-punkter med egenskapene:
@@ -30,7 +37,9 @@ GeoJSON-punkter med egenskapene:
 | `meshcore` | `drift` · `planlagt` · `nei` |
 | `role` | `repeater` · `room` · `null` (når MeshCore ikke er i drift) |
 | `equipment` | liste med `dmr`, `analog`, `aprs`, `meshtastic`, `annet` |
-| `power` | fast strøm (`true`/`false`) |
+| `power`, `powerType` | fast strøm (`true`/`false`), og `grid` · `solar` · `battery` |
+| `access` | `klarert` · `avtales` (bruken må avtales med eieren) |
+| `fylke`, `kommune`, `sted` | hentes fra Kartverket ut fra posisjonen |
 | `mastH`, `gain` | antennehøyde (m) og gain (dBi) |
 | `preset`, `owner`, `note`, `updated` | radiooppsett, ansvarlig (valgfritt), merknad, dato |
 

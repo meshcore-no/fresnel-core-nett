@@ -14,7 +14,14 @@ if (fc.type !== 'FeatureCollection' || !Array.isArray(fc.features)) errs.push('I
   if (p.meshcore === 'drift' && !p.role) errs.push(`#${i}: MeshCore i drift må ha rolle repeater eller room`);
   if (p.site != null && !['privat', 'offentlig', 'radioamator'].includes(p.site)) errs.push(`#${i}: type plass må være privat, offentlig eller radioamator`);
   if (p.equipment != null && (!Array.isArray(p.equipment) || p.equipment.some((e) => !EQUIP.includes(e)))) errs.push(`#${i}: ukjent utstyr (${EQUIP.join(', ')})`);
-  if (/@|\+?\d[\d\s]{7,}/.test(`${p.owner || ''} ${p.note || ''}`)) errs.push(`#${i}: ser ut som e-post eller telefonnummer`);
+  if (p.powerType != null && !['', 'grid', 'solar', 'battery'].includes(p.powerType)) errs.push(`#${i}: strøm må være grid, solar eller battery`);
+  if (p.access != null && !['', 'klarert', 'avtales'].includes(p.access)) errs.push(`#${i}: bruk må være klarert eller avtales`);
+  if ([p.fylke, p.kommune, p.sted].some((v) => v != null && typeof v !== 'string')) errs.push(`#${i}: fylke og kommune må være tekst`);
+  if (/@|\+?\d[\d\s]{7,}/.test(`${p.name || ''} ${p.owner || ''} ${p.note || ''}`)) errs.push(`#${i}: ser ut som e-post eller telefonnummer`);
 });
+// Fylkesfilene er kilden. Samlet fil og oversikt skal være laget av dem, og hver plass skal ligge i fila for sitt fylke.
+const F = require('./filer.js'), alle = F.les();
+alle.forEach((f) => { if (f.fil !== F.filnavn(f.properties.fylke)) errs.push(`${f.properties.name}: ligger i ${f.fil}, men hører til ${F.filnavn(f.properties.fylke)}`); });
+for (const [fil, tekst] of Object.entries(F.innhold(alle))) if (!fs.existsSync(fil) || fs.readFileSync(fil, 'utf8') !== tekst) errs.push(`${fil} er ikke oppdatert. Kjør: node scripts/filer.js bygg`);
 if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
 console.log(`OK: ${fc.features.length} plasser`);
