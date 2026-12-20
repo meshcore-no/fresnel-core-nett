@@ -11,7 +11,7 @@
 const fs = require('fs');
 const [forrigeFil, utFil] = process.argv.slice(2);
 const RECT = '57.9,4.0,71.5,31.5'; // min_lat,min_lon,max_lat,max_lon – Norge med litt margin
-const KILDE = 'map.meshcore.io (recrof), CC BY 4.0-kreditering etter avtale';
+const KILDE = 'map.meshcore.io (recrof), brukt med tillatelse';
 
 const ost = (la) => (la < 63 ? 13 : la < 64.5 ? 14.4 : la < 66.2 ? 15.7 : la < 67.4 ? 16.9 : la < 68 ? 18.2 : la < 68.6 ? 20.2 : 31.5); // grovt øst for grensen
 const iNaerheten = (n) => n.adv_lat > 57.9 && n.adv_lat < 71.5 && n.adv_lon > 4 && n.adv_lon < ost(n.adv_lat) && !(n.adv_lat < 58.95 && n.adv_lon > 11.7);
