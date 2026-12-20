@@ -1,0 +1,46 @@
+# Henter norske repeatere og romservere fra MeshCore-kartet (map.meshcore.io, recrof) én gang i timen.
+# Avtalt med recrof 20.12.2026: bruk rect= for Norge, høyst én gang i timen, krediter kilden.
+# Resultatet legges som én fil på grenen «meshcore-kart» (bare siste versjon, så main ikke fylles med timescommits).
+# Fresnel Core henter: https://raw.githubusercontent.com/meshcore-no/fresnel-core-nett/meshcore-kart/meshcore-kart.json
+name: Hent MeshCore-kartet
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: meshcore-kart
+  cancel-in-progress: false
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 20 }
+      - name: Forrige fil
+        run: |
+          if git fetch --depth 1 origin meshcore-kart 2>/dev/null; then
+            git show FETCH_HEAD:meshcore-kart.json > "$RUNNER_TEMP/forrige.json"
+          else
+            echo '{}' > "$RUNNER_TEMP/forrige.json"
+          fi
+      - name: Hent fra map.meshcore.io
+        id: hent
+        run: node scripts/hent-meshcore-kart.js "$RUNNER_TEMP/forrige.json" "$RUNNER_TEMP/meshcore-kart.json"
+      - name: Publiser på grenen meshcore-kart
+        if: steps.hent.outputs.endret == 'true'
+        run: |
+          mkdir "$RUNNER_TEMP/ut" && cd "$RUNNER_TEMP/ut"
+          cp "$RUNNER_TEMP/meshcore-kart.json" .
+          git init -q -b meshcore-kart
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add meshcore-kart.json
+          git commit -q -m "MeshCore-kartet $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:meshcore-kart
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
