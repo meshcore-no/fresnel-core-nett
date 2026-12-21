@@ -14,6 +14,7 @@ Companions flytter seg og tas ikke med.
 | `fylker/<fylke>.geojson` | Én fil per fylke, sortert på kommune og sted. Disse er kilden. |
 | `OVERSIKT.md` | Lesbar liste. Lages automatisk. |
 | `noder.geojson` | Alle samlet, som [Fresnel Core](https://github.com/meshcore-no/fresnel-core) leser. Lages automatisk. |
+| `meshcore-kart.json` (grenen `meshcore-kart`) | Repeatere og romservere i Norge fra [MeshCore-kartet](https://map.meshcore.io) (laget av recrof), hentet én gang i timen etter avtale med ham. Vises som laget «MeshCore-kartet» i Fresnel Core. |
 
 ## Slik melder du inn en plass
 - **Fra Fresnel Core:** legg plassen inn som kjent sted (MeshCore, DMR, FM, APRS eller «Strøm og mast»),
