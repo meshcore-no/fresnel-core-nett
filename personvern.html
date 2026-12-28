@@ -14,13 +14,13 @@
 <body>
 <main>
   <h1>Personvern i Fresnel Core</h1>
-  <p class="muted">Gjelder appen for iPhone, iPad, Mac, Windows, Linux og Docker. Sist endret 13. desember 2026.</p>
+  <p class="muted">Gjelder appen for iPhone, iPad, Mac, Android, Windows, Linux og Docker. Sist endret 21. desember 2026.</p>
 
   <h2>Kort fortalt</h2>
   <p>Fresnel Core samler ikke inn personopplysninger. Det finnes ingen konto, ingen analyse, ingen reklame og ingen sporing.</p>
 
   <h2>Det som lagres på enheten din</h2>
-  <p>Prosjekter, kjente steder, innstillinger og en kopi av den felles nodefila lagres bare lokalt på enheten. Du kan slette dem når som helst ved å fjerne appen.</p>
+  <p>Prosjekter, kjente steder, innstillinger og kopier av den felles nodefila og MeshCore-kartet lagres bare lokalt på enheten. Du kan slette dem når som helst ved å fjerne appen.</p>
 
   <h2>Tjenester appen henter data fra</h2>
   <p>For å tegne kart og regne ut terrengprofiler henter appen data direkte fra:</p>
@@ -28,8 +28,11 @@
     <li><b>Kartverket</b> (kart, høydedata og stedsnavn) – kartposisjonen du ser på, punktene som beregnes og det du søker etter sendes for å hente riktige data.</li>
     <li><b>OpenStreetMap</b> og <b>OpenTopoMap</b> (bakgrunnskart) – bare hvis du velger et av disse kartene. Da sendes kartposisjonen dit.</li>
     <li><b>Open-Meteo</b> (høydedata utenfor Norge) – posisjonen til punktene som beregnes sendes.</li>
-    <li><b>GitHub</b> (den felles nodefila <code>noder.geojson</code>).</li>
+    <li><b>GitHub</b> (den felles nodefila <code>noder.geojson</code> og en kopi av MeshCore-kartet fra map.meshcore.io, oppdatert hver time). Appen henter aldri direkte fra map.meshcore.io.</li>
   </ul>
+  <h2>Sjekk av ny versjon</h2>
+  <p>Når appen starter og har nett, spør den om det finnes en nyere versjon: iPhone, iPad og Mac fra App Store spør Apple, Android spør Google Play, og Windows og Linux spør GitHub. Bare appens versjonsnummer sammenlignes. Finnes det en ny versjon, spør appen deg før noe lastes ned.</p>
+
   <p>Disse tjenestene ser IP-adressen din, slik alle nettsteder gjør. Appen sender ingen navn, e-post eller andre opplysninger om deg.</p>
 
   <h2>Felles nett</h2>
